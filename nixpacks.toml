@@ -1,0 +1,17 @@
+[phases.setup]
+nixPkgs = ["nodejs_20", "openssl"]
+
+[phases.install]
+cmds = [
+  "npm install --prefix backend",
+  "npm install --prefix frontend"
+]
+
+[phases.build]
+cmds = [
+  "cd backend && npx prisma generate && npm run build",
+  "cd frontend && npm run build"
+]
+
+[start]
+cmd = "cd backend && npx prisma db push --skip-generate && node dist/index.js"

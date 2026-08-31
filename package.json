@@ -1,0 +1,11 @@
+{
+  "name": "school-time",
+  "version": "1.0.0",
+  "private": true,
+  "description": "School Time - Digital School Platform",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "build": "cd backend && npm install && npx prisma generate && npm run build && cd ../frontend && npm install && npm run build",
+    "start": "cd backend && npx prisma db push --skip-generate && node dist/index.js"
+  }
+}
